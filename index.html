@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for Lucky</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #faf9f7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    #app {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+      animation: fadeUp 0.65s ease forwards;
+    }
+
+    .page.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-label {
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 2rem;
+    }
+
+    h1.serif {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      line-height: 1.4;
+      margin-bottom: 1.25rem;
+    }
+
+    .body-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #555;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      max-width: 440px;
+    }
+
+    .body-text em {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: #1a1a1a;
+    }
+
+    .divider {
+      width: 32px;
+      height: 1px;
+      background: #ddd;
+      margin: 1.25rem auto;
+    }
+
+    .btn-next {
+      font-family: 'Lora', serif;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 400;
+      color: #888;
+      background: none;
+      border: 0.5px solid #ccc;
+      border-radius: 999px;
+      padding: 10px 28px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-next:hover {
+      background: #f3f1ee;
+      color: #1a1a1a;
+      border-color: #aaa;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 2.5rem;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ddd;
+      transition: background 0.3s;
+    }
+
+    .dot.filled { background: #1a1a1a; }
+
+    .petal {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.06;
+      background: #1a1a1a;
+      pointer-events: none;
+    }
+
+    .promise-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .promise-list li {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #555;
+      font-weight: 300;
+      padding: 9px 0;
+      border-bottom: 0.5px solid #e8e8e8;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .promise-list li:last-child { border-bottom: none; }
+
+    .check {
+      font-size: 11px;
+      margin-top: 3px;
+      opacity: 0.4;
+      flex-shrink: 0;
+    }
+
+    .final-card {
+      background: #f3f1ee;
+      border: 0.5px solid #e0ddd8;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    .final-card p {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.9;
+      color: #1a1a1a;
+    }
+
+    .sig {
+      margin-top: 1.25rem;
+      font-size: 13px;
+      color: #999;
+      font-family: 'Lora', serif;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <div class="petal" style="top:7%;left:10%;width:11px;height:11px;"></div>
+  <div class="petal" style="top:78%;left:5%;width:5px;height:5px;"></div>
+  <div class="petal" style="top:14%;right:9%;width:9px;height:9px;"></div>
+  <div class="petal" style="top:68%;right:7%;width:13px;height:13px;"></div>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page-1">
+    <div class="page-label">a note for you</div>
+    <h1 class="serif">Lucky,<br>I saw you struggling.<br>And I ignored it.</h1>
+    <div class="divider"></div>
+    <p class="body-text">
+      I want to be honest with you.<br>
+      Not "I didn't notice." Not "I was distracted."<br><br>
+      I saw you there, trying to fix your monitor on your own.<br>
+      Screws, cables, all of it.<br>
+      And I turned away.<br><br>
+      That's the truth. And you deserve to hear me say it.
+    </p>
+    <button class="btn-next" onclick="goTo(2)">tap with love</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page-2">
+    <div class="page-label">what made it worse</div>
+    <h1 class="serif">You were alone.<br>You didn't have to be.</h1>
+    <div class="divider"></div>
+    <p class="body-text">
+      We are far apart. I know I can't be in the room.<br>
+      But I had a phone. A video call.<br>
+      I could have said "show me where you're stuck"<br>
+      and stayed with you until it was done.<br><br>
+      You were struggling with screws and cables, on your own,<br>
+      and I let you figure it out <em>completely alone</em>.<br><br>
+      That is not the partner I want to be.
+    </p>
+    <button class="btn-next" onclick="goTo(3)">tap with love</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page-3">
+    <div class="page-label">and there is more</div>
+    <h1 class="serif">I have also made you feel<br>small when you were trying.</h1>
+    <div class="divider"></div>
+    <p class="body-text">
+      When you were working through a maths problem.<br>
+      Putting in real effort. Pushing through something hard.<br><br>
+      Instead of saying "I'm proud of you for trying,"<br>
+      I said something that made you feel like<br>
+      your effort <em>wasn't good enough</em>.<br><br>
+      It was. It always was. I was the one who got it wrong.
+    </p>
+    <button class="btn-next" onclick="goTo(4)">tap with love</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page-4">
+    <div class="page-label">what I see in myself</div>
+    <h1 class="serif">I have been choosing<br>myself over you.</h1>
+    <div class="divider"></div>
+    <p class="body-text">
+      That is the honest thing underneath all of this.<br><br>
+      My comfort. My focus. My mood.<br>
+      I let those take up the space<br>
+      that was supposed to be <em>yours</em>.<br><br>
+      You never asked for much.<br>
+      Just for me to be present.<br>
+      And I kept falling short of even that.
+    </p>
+    <button class="btn-next" onclick="goTo(5)">tap with love</button>
+  </div>
+
+  <!-- Page 5 -->
+  <div class="page" id="page-5">
+    <div class="page-label">what I am committing to</div>
+    <h1 class="serif">Here is what<br>you can hold me to.</h1>
+    <div class="divider"></div>
+    <ul class="promise-list">
+      <li><span class="check">◦</span>When you are struggling with anything, I show up. No more turning away.</li>
+      <li><span class="check">◦</span>If something needs fixing, I am on a call with you, guiding you through every step.</li>
+      <li><span class="check">◦</span>When you are learning or trying, I am your loudest supporter. Always.</li>
+      <li><span class="check">◦</span>Your struggle will never feel invisible to me again.</li>
+    </ul>
+    <button class="btn-next" onclick="goTo(6)">tap with love</button>
+  </div>
+
+  <!-- Page 6 -->
+  <div class="page" id="page-6">
+    <div class="page-label">from me, to you</div>
+    <div class="final-card">
+      <p>
+        Lucky, I ignored your struggle. I am not going to dress that up or soften it.<br><br>
+        You were right there, doing something hard, on your own, and I looked away.<br><br>
+        You deserved a partner who looked closer. Who called. Who stayed.<br><br>
+        I am going to be that person. Not someday. Starting now.<br><br>
+        I love you. I am sorry. And I see you.
+      </p>
+      <div class="sig">— always yours, Yagvendra</div>
+    </div>
+    <button class="btn-next" style="opacity:0.45;cursor:default;" disabled>that's everything ✦</button>
+  </div>
+
+</div>
+
+<script>
+  const total = 6;
+  let current = 1;
+  const progressEl = document.getElementById('progress');
+  for (let i = 1; i <= total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 1 ? ' filled' : '');
+    d.id = 'dot-' + i;
+    progressEl.appendChild(d);
+  }
+  function goTo(n) {
+    document.getElementById('page-' + current).classList.remove('active');
+    document.getElementById('dot-' + current).classList.remove('filled');
+    current = n;
+    const next = document.getElementById('page-' + current);
+    next.style.animation = 'none';
+    next.offsetHeight;
+    next.style.animation = '';
+    next.classList.add('active');
+    document.getElementById('dot-' + current).classList.add('filled');
+  }
+</script>
+</body>
+</html>
